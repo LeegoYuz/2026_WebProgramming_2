@@ -47,7 +47,6 @@
 }
 .hint { font-size: 13px; color: #888; }
 .check { font-size: 14px; color: #555; cursor: pointer; }
-.check input { accent-color: var(--red); margin-right: 4px; }
 
 /* 별 버튼 배치 */
 .star-rating {

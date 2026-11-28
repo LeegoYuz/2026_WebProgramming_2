@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<head>
+    <title>관객리뷰 - 베리티켓</title>
+    <meta charset="utf-8">
+    <meta name="author" content="이세나">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="review.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="index.html">
+                        <img src="res/logo_1.png" alt="로고" class="logo">
+                    </a>
+                </div>
+
+                <div class="header-nav">
+                    <nav>
+                        <ul>
+                            <a href="index.html">홈</a>
+                            <a href="product-list.html">작품</a>
+                            <a class="current-page" href="review.html">리뷰</a>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-search">
+                    <form>
+                        <input type="search" name="search" placeholder="작품 검색">
+                        <button class="search-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="header-others">
+                    <button>로그인</button>
+                    <button>회원가입</button>
+                </div>
+            </div>
+        </div>
+    </header>
+<main class="main-wrapper">
+    <div class="review-title">
+        <h2>마이 <span class="point-color">페이지</span></h2>
+    </div>
+
+    <section class="profile-card">
+        <div class="profile-info">
+            <p class="profile-name"><b id="profile-name"></b>님, 반가워요!</p>
+            <p class="profile-sub">아이디 <span id="profile-username"></span> · 가입일 <span id="profile-join"></span></p>
+        </div>
+        <div class="profile-stats">
+            <div class="stat"><b id="stat-reviews">0</b><span>작성한 리뷰</span></div>
+            <div class="stat"><b id="stat-likes">0</b><span>좋아요한 리뷰</span></div>
+        </div>
+        <div class="profile-buttons">
+            <button type="button" id="logout-btn" class="profile-btn">로그아웃</button>
+            <button type="button" id="withdraw-btn" class="profile-btn danger">회원탈퇴</button>
+        </div>
+    </section>
+
+    <input type="radio" name="mytab" id="tab-written" value="written" class="filter-radio" checked>
+    <input type="radio" name="mytab" id="tab-liked" value="liked" class="filter-radio">
+    <div class="filter-bar">
+        <div class="category-tabs">
+            <label for="tab-written">내가 쓴 리뷰</label>
+            <label for="tab-liked">좋아요한 리뷰</label>
+        </div>
+        <div class="filter-right">
+            <a href="review-write.html" class="write-btn">리뷰 작성</a>
+        </div>
+    </div>
+
+    <section class="review-list" id="my-list"></section>
+</main>
+<script src="common.js"></script>
+<script>
+    const loginUser = getLoginUser();
+
+    if (!loginUser) {
+        alert('로그인이 필요해요.');
+        location.href = 'login.html';
+    }
+
+    const myList = document.getElementById('my-list');
+    const tabs = document.querySelectorAll('input[name="mytab"]');
+
+    let shows = [];
+    let reviews = [];
+    let likedIds = getLikedIds();
+
+    // 내 정보 채우기
+    document.getElementById('profile-name').textContent = loginUser.name;
+    document.getElementById('profile-username').textContent = loginUser.username;
+    document.getElementById('profile-join').textContent = loginUser.joinDate ? formatDate(loginUser.joinDate) : '-';
+
+    function render() {
+        const tab = document.querySelector('input[name="mytab"]:checked').value;
+
+        const written = reviews.filter(review => review.writer === loginUser.username);
+        const liked = reviews.filter(review => likedIds.includes(review.id));
+
+        document.getElementById('stat-reviews').textContent = written.length;
+        document.getElementById('stat-likes').textContent = liked.length;
+
+        const list = tab === 'written' ? written : liked;
+        list.sort((a, b) => b.id - a.id);
+
+        if (list.length === 0) {
+            myList.innerHTML = tab === 'written'
+                ? '<p class="empty-msg">아직 작성한 리뷰가 없어요.</p>'
+                : '<p class="empty-msg">아직 좋아요한 리뷰가 없어요.</p>';
+            return;
+        }
+
+        const hotIds = getHotIds(reviews, likedIds);
+        myList.innerHTML = list.map(review =>
+            reviewItemHtml(review, findShow(shows, review.showId), likedIds, {
+                hot: hotIds.includes(review.id),
+                deleteBtn: tab === 'written'   // 내가 쓴 리뷰에만 삭제 버튼
+            })
+        ).join('');
+    }
+
+    for (const tab of tabs) {
+        tab.addEventListener('change', render);
+    }
+
+    // 좋아요 누르기/취소
+    myList.addEventListener('change', event => {
+        if (event.target.type !== 'checkbox') return;
+        const id = Number(event.target.dataset.id);
+        if (event.target.checked) {
+            likedIds.push(id);
+        } else {
+            likedIds = likedIds.filter(likedId => likedId !== id);
+        }
+        saveLikedIds(likedIds);
+        render();
+    });
+
+    // 삭제, 더보기 버튼
+    myList.addEventListener('click', event => {
+        if (event.target.classList.contains('delete-btn')) {
+            if (!confirm('이 리뷰를 삭제할까요?')) return;
+            const id = Number(event.target.dataset.id);
+
+            const myReviews = getMyReviews().filter(review => review.id !== id);
+            localStorage.setItem('myReviews', JSON.stringify(myReviews));
+            reviews = reviews.filter(review => review.id !== id);
+            render();
+        }
+
+        if (event.target.classList.contains('more-btn')) {
+            const content = event.target.previousElementSibling;
+            content.classList.toggle('open');
+            event.target.textContent = content.classList.contains('open') ? '접기' : '더보기';
+        }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', logout);
+
+    // 회원탈퇴: 회원 정보, 내가 쓴 리뷰, 좋아요 목록 모두 삭제
+    document.getElementById('withdraw-btn').addEventListener('click', () => {
+        if (!confirm('정말 탈퇴할까요? 작성한 리뷰도 함께 삭제됩니다.')) return;
+
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        localStorage.setItem('users', JSON.stringify(users.filter(user => user.username !== loginUser.username)));
+
+        const myReviews = getMyReviews().filter(review => review.writer !== loginUser.username);
+        localStorage.setItem('myReviews', JSON.stringify(myReviews));
+
+        localStorage.removeItem('likedReviews_' + loginUser.username);
+        localStorage.removeItem('username');
+        localStorage.removeItem('isLoggedIn');
+
+        alert('탈퇴되었습니다. 그동안 이용해 주셔서 감사합니다.');
+        location.href = 'index.html';
+    });
+
+    loadData()
+        .then(data => {
+            shows = data.shows;
+            reviews = data.reviews;
+            render();
+        })
+        .catch(error => {
+            myList.innerHTML = '<p class="empty-msg">리뷰를 불러오지 못했습니다.</p>';
+            console.error('[실패]', error);
+        });
+</script>
+</body>
+<footer>
+    <div class="footer-logo">
+        <img src="res/logo_3.png" alt="로고" class="logo">
+    </div>
+    <p>(주)베리티켓 | 대표 홍길동 | 사업자등록번호 123-45-67890</p>
+    <p>서비스 이용약관 | 개인정보 처리방침 | 회사 정보</p>
+    <p>고객센터 전화번호 1111-1111</p>
+    <p>© 2026 BERRYTICKET. All rights reserved.</p>
+    <a href="#top" id="scrollTopBtn" title="최상단 바로가기">▲</a>
+</footer>
+</html>
