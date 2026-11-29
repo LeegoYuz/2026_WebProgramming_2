@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <title> 미드나잇 : 액터뮤지션 - 베리티켓 </title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="author" content="이채영">
+    <link rel="stylesheet" href="02_베리티켓_style.css">
+    <link rel="stylesheet" href="02_베리티켓_product-detail.css">
+</head>
+
+<body id="top">
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="02_베리티켓_index.html">
+                        <img src="res/02_Logo1.png" alt="로고" class="logo">
+                    </a>
+                </div>
+
+                <div class="header-nav">
+                    <nav>
+                        <ul>
+                            <a href="02_베리티켓_index.html">홈</a>
+                            <a class="current-page" href="02_베리티켓_product-list.html">작품</a>
+                            <a href="02_베리티켓_review.html">리뷰</a>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-search">
+                    <form>
+                        <input type="search" name="search" placeholder="작품 검색">
+                        <button class="search-button" type="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="header-others">
+                    <button>로그인</button>
+                    <button>회원가입</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrapper detail-wrapper">
+
+        <section class="detail-top">
+            <div class="detail-poster">
+                <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 : 액터뮤지션 포스터" class="thumbnail">
+            </div>
+
+            <div class="detail-info">
+                <div class="badge-row">
+                    <span class="badge badge-primary">뮤지컬</span>
+                    <span class="badge badge-outline" id="sellerBadge"></span>
+                </div>
+
+                <div class="title-row">
+                    <h1 class="detail-title"> 미드나잇 : 액터뮤지션 &lt;THE CHOICE&gt; </h1>
+                    <button type="button" class="btn-icon" id="shareBtn" onclick="shareLink()" title="링크 복사" aria-label="링크 복사">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                            viewBox="0 0 16 16">
+                            <path
+                                d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5m-8.5 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m11 5.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3" />
+                        </svg>
+                    </button>
+                </div>
+
+                <p class="rating">★★★★☆ (4.2) <span class="rating-count">리뷰 128개</span></p>
+
+                <dl class="info-grid">
+                    <div class="info-row">
+                        <dt>장소</dt>
+                        <dd>NOL 유니플렉스 1관</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>관람시간</dt>
+                        <dd>150분 (인터미션 20분 포함)</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>기간</dt>
+                        <dd>2026.12.22 ~ 2027.02.28</dd>
+                    </div>
+                    <div class="info-row">
+                        <dt>관람등급</dt>
+                        <dd>만 12세 이상</dd>
+                    </div>
+                </dl>
+
+                <div class="price-grid">
+                    <div class="price-col">
+                        <span class="price-label">가격</span>
+                        <div class="price-body">
+                            <ul class="price-list" id="priceList"></ul>
+                            <button type="button" class="more-toggle" id="priceMore" onclick="togglePrice()">가격정보 더보기 ▾</button>
+                        </div>
+                    </div>
+                    <div class="price-col">
+                        <span class="price-label">할인</span>
+                        <div class="price-body">
+                            <ul class="discount-list" id="discountList"></ul>
+                            <button type="button" class="more-toggle" id="discountMore" onclick="toggleDiscount()">할인정보 더보기 ▾</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="booking" aria-label="예매하기">
+            <div class="booking-step step-date">
+                <div class="step-head">
+                    <div class="step-title"><span class="step-no">STEP1</span><strong>날짜 선택</strong></div>
+                    <div class="calendar-wrap">
+                        <div class="cal-nav">
+                            <button type="button" id="calPrev" onclick="prevMonth()" aria-label="이전 달">‹</button>
+                            <span id="calTitle"></span>
+                            <button type="button" id="calNext" onclick="nextMonth()" aria-label="다음 달">›</button>
+                        </div>
+                        <table class="calendar">
+                            <thead>
+                                <tr>
+                                    <th class="sun">일</th>
+                                    <th>월</th>
+                                    <th>화</th>
+                                    <th>수</th>
+                                    <th>목</th>
+                                    <th>금</th>
+                                    <th class="sat">토</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-step step-time">
+                <div class="step-title"><span class="step-no">STEP2</span><strong>회차 선택</strong></div>
+                <div class="time-list" id="timeList">
+                    <p class="empty-msg">먼저 날짜를 선택해 주세요.</p>
+                </div>
+            </div>
+
+            <div class="booking-step step-seat">
+                <h3 class="seat-title">예매가능좌석</h3>
+                <ul class="seat-list" id="seatList">
+                    <li class="empty-msg">회차를 선택하면 잔여석이 표시돼요.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="booking-actions">
+            <button type="button" class="btn-ticket btn-outline btn-action" id="wishBtn" onclick="toggleWish()">
+                <span class="wish-icon">♡</span> 찜하기
+            </button>
+            <a id="buyBtn" class="btn-ticket btn-action btn-buy" href="#" target="_blank" rel="noopener noreferrer">예매하기</a>
+        </div>
+        <p class="booking-notice">
+            ※ 베리티켓은 여러 예매처의 작품을 한곳에 모아 보여주는 중개 서비스로, 티켓을 직접 판매하지 않습니다. <br>
+            '예매하기'를 누르면 해당 작품의 판매처 사이트로 이동하며, 가격·잔여석은 판매처 사정에 따라 달라질 수 있습니다.
+        </p>
+
+        <!-- 탭 -->
+        <nav class="detail-tabs" id="detailTabs">
+            <button type="button" class="detail-tab active" onclick="showTab(0)">작품 정보</button>
+            <button type="button" class="detail-tab" onclick="showTab(1)">출연진</button>
+            <button type="button" class="detail-tab" onclick="showTab(2)">관객 리뷰</button>
+        </nav>
+
+        <section class="tab-panel active" id="tab-info">
+            <h2>작품 소개</h2>
+            <p>
+                배우가 직접 악기를 연주하며 연기하는 액터뮤지션 방식으로 선보이는 뮤지컬 &lt;미드나잇&gt;입니다.
+                한밤중 의문의 방문자 '비지터'와 그를 마주한 인물들의 이야기가 라이브 연주와 함께 펼쳐집니다.
+            </p>
+            <h2>공연 정보</h2>
+            <table class="detail-table">
+                <tr>
+                    <th>공연 일정</th>
+                    <td>화~금 19:30 / 토·일·공휴일 14:00, 19:00 (월 휴관)</td>
+                </tr>
+                <tr>
+                    <th>티켓 가격</th>
+                    <td>VIP석 150,000원 / R석 130,000원 / S석 100,000원 / A석 70,000원</td>
+                </tr>
+                <tr>
+                    <th>주최 / 제작</th>
+                    <td>주식회사 모먼트메이커(Moment  Makers)</td>
+                </tr>
+            </table>
+            <br>
+            <img src="res/02_ProductDetail_Midnight.png" alt="미드나잇 : 액터뮤지션 포스터" class="detail-intro-img">
+        </section>
+
+        <section class="tab-panel" id="tab-cast">
+            <h2>출연진</h2>
+            <div class="cast-list">
+                <div class="cast-item">
+                    <div class="cast-avatar">비</div>
+                    <p class="cast-name">여은</p>
+                    <p class="cast-role">비지터</p>
+                </div>
+                <div class="cast-item">
+                    <div class="cast-avatar">맨</div>
+                    <p class="cast-name">한재원</p>
+                    <p class="cast-role">맨</p>
+                </div>
+                <div class="cast-item">
+                    <div class="cast-avatar">우</div>
+                    <p class="cast-name">이상아</p>
+                    <p class="cast-role">우먼</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tab-panel" id="tab-review">
+            <h2>관객 리뷰</h2>
+            <div class="detail-review-list">
+                <article class="detail-review">
+                    <p class="rating">★★★☆☆ (3.0)</p>
+                    <h3 class="rmain">오랜만에 고지터를 봐서 굉장히 좋았습니다</h3>
+                    <p class="rcontent">이전 시즌에서 약간의 변화가 있었으나 앤틀러스보다 액터뮤지션을 훨씬 더 좋아하는 나로서는 제작사에 대해 많이 아쉬운 마음입니다. 저는 10년 전 초연을 보고 이 공연의 팬이 됐어요.</p>
+                    <p class="ruser">nig***** · 2026.10.16</p>
+                </article>
+                <article class="detail-review">
+                    <p class="rating">★★★★★ (5.0)</p>
+                    <h3 class="rmain">라이브 연주가 주는 몰입감</h3>
+                    <p class="rcontent">배우들이 직접 연주하며 연기하니 무대와 객석이 가깝게 느껴졌어요.</p>
+                    <p class="ruser">def***** · 2026.10.08</p>
+                </article>
+            </div>
+            <a href="02_베리티켓_review.html" class="btn-ticket btn-outline review-more">관객 리뷰 전체 보기 ›</a>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" style="display:none"></div>
+
+    <footer>
+        <div class="footer-logo">
+            <img src="res/02_Logo3.png" alt="로고" class="logo">
+        </div>
+        <p>(주)베리티켓 | 대표 홍길동 | 사업자등록번호 123-45-67890</p>
+        <p>서비스 이용약관 | 개인정보 처리방침 | 회사 정보</p>
+        <p>고객센터 전화번호 1111-1111</p>
+        <p>© 2026 BERRYTICKET. All rights reserved.</p>
+        <a href="#top" id="scrollTopBtn" title="최상단 바로가기">▲</a>
+    </footer>
+
+    <script>
+        let show = {
+            seller: "인터파크 티켓",
+            url: "https://tickets.interpark.com",
+            schedule: [
+                ["14:00", "19:00"],
+                [],      // 월요일 휴관
+                ["19:30"],
+                ["19:30"],
+                ["19:30"],
+                ["19:30"],
+                ["14:00", "19:00"]
+            ],
+            cast: ["여은", "한재원", "이상아"],
+            seats: [
+                { grade: "VIP석", price: "150,000" },
+                { grade: "R석", price: "130,000" },
+                { grade: "S석", price: "100,000" },
+                { grade: "A석", price: "70,000" }
+            ],
+            discounts: [
+                { name: "청소년 할인", rate: 30 },
+                { name: "장기관람 할인", rate: 20 },
+                { name: "카드 청구할인", rate: 10 },
+                { name: "경로 할인", rate: 15 },
+                { name: "장애인 할인", rate: 50 }
+            ]
+        };
+
+        let months = [
+            { year: 2026, label: "12", first: 2, days: 31, startDay: 22, endDay: 31 },
+            { year: 2027, label: "01", first: 5, days: 31, startDay: 1, endDay: 31 },
+            { year: 2027, label: "02", first: 1, days: 28, startDay: 1, endDay: 28 }
+        ];
+
+        // 현재 상태 저장
+        let monthIndex = 0;      // 달력에 보이는 달
+        let selMonth = -1;       // 선택한 날짜의 달 (-1 = 선택 없음)
+        let selDay = 0;          // 선택한 날짜
+        let selTime = "";        // 선택한 회차
+        let selTimeIdx = -1;     // 선택한 회차 번호
+        let priceOpen = false;   // 가격정보 펼침 여부
+        let discountOpen = false;
+        let wishOn = false;      // 찜 여부
+
+        document.getElementById("sellerBadge").innerText = show.seller;
+        document.getElementById("buyBtn").setAttribute("href", show.url);
+
+        function drawPrices() {
+            let limit = 2;
+            if (priceOpen) limit = show.seats.length;
+            let html = "";
+            for (let i = 0; i < limit; i++) {
+                html += `<li><span class="grade">${show.seats[i].grade}</span> <strong>${show.seats[i].price}원</strong></li>`;
+            }
+            document.getElementById("priceList").innerHTML = html;
+
+            if (priceOpen) {
+                document.getElementById("priceMore").innerText = "가격정보 접기 ▴";
+            } else {
+                document.getElementById("priceMore").innerText = "가격정보 더보기 ▾";
+            }
+        }
+
+        function drawDiscounts() {
+            let limit = 3;
+            if (discountOpen) limit = show.discounts.length;
+            let html = "";
+            for (let i = 0; i < limit; i++) {
+                html += `<li>${show.discounts[i].name} <strong>${show.discounts[i].rate}%</strong></li>`;
+            }
+            document.getElementById("discountList").innerHTML = html;
+
+            if (discountOpen) {
+                document.getElementById("discountMore").innerText = "할인정보 접기 ▴";
+            } else {
+                document.getElementById("discountMore").innerText = "할인정보 더보기 ▾";
+            }
+        }
+
+        function togglePrice() {
+            priceOpen = !priceOpen;
+            drawPrices();
+        }
+
+        function toggleDiscount() {
+            discountOpen = !discountOpen;
+            drawDiscounts();
+        }
+
+        function weekdayOf(mIdx, d) {
+            let w = months[mIdx].first;
+            for (let i = 1; i < d; i++) {
+                w++;
+                if (w == 7) w = 0;
+            }
+            return w;
+        }
+
+        function renderCalendar() {
+            let m = months[monthIndex];
+            document.getElementById("calTitle").innerText = m.year + "." + m.label;
+
+            let html = "<tr>";
+            for (let i = 0; i < m.first; i++) {
+                html += "<td></td>";
+            }
+
+            let col = m.first;   // 현재 칸의 요일
+            for (let d = 1; d <= m.days; d++) {
+                let cls = "cal-day";
+                let available = false;
+                if (d >= m.startDay && d <= m.endDay && show.schedule[col].length > 0) {
+                    available = true;
+                }
+
+                if (available) cls += " available";
+                else cls += " disabled";
+                if (col == 0) cls += " sun";
+                if (col == 6) cls += " sat";
+                if (monthIndex == selMonth && d == selDay) cls += " selected";
+
+                if (available) {
+                    html += `<td><button type="button" class="${cls}" onclick="selectDate(${d})">${d}</button></td>`;
+                } else {
+                    html += `<td><button type="button" class="${cls}" disabled>${d}</button></td>`;
+                }
+
+                col++;
+                if (col == 7) {
+                    col = 0;
+                    if (d < m.days) html += "</tr><tr>";
+                }
+            }
+            html += "</tr>";
+            document.getElementById("calBody").innerHTML = html;
+
+            if (monthIndex == 0) document.getElementById("calPrev").style.visibility = "hidden";
+            else document.getElementById("calPrev").style.visibility = "visible";
+
+            if (monthIndex == months.length - 1) document.getElementById("calNext").style.visibility = "hidden";
+            else document.getElementById("calNext").style.visibility = "visible";
+        }
+
+        function prevMonth() {
+            if (monthIndex > 0) monthIndex--;
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            if (monthIndex < months.length - 1) monthIndex++;
+            renderCalendar();
+        }
+
+        function selectDate(d) {
+            selMonth = monthIndex;
+            selDay = d;
+            selTime = "";
+            selTimeIdx = -1;
+            renderCalendar();
+            renderTimes();
+            renderSeats();
+        }
+
+        function renderTimes() {
+            let box = document.getElementById("timeList");
+            if (selDay == 0) {
+                box.innerHTML = '<p class="empty-msg">먼저 날짜를 선택해 주세요.</p>';
+                return;
+            }
+
+            let times = show.schedule[weekdayOf(selMonth, selDay)];
+            let html = "";
+            for (let i = 0; i < times.length; i++) {
+                let cast = show.cast[i] + ", " + show.cast[i + 1] + ", " + show.cast[i + 2];
+                let cls = "time-item";
+                if (i == selTimeIdx) cls += " selected";
+                html += `<button type="button" class="${cls}" onclick="selectTime(${i})">
+                            <strong>${times[i]}</strong>
+                            <span>출연자 ${cast}</span>
+                        </button>`;
+            }
+            box.innerHTML = html;
+        }
+
+        function selectTime(i) {
+            let times = show.schedule[weekdayOf(selMonth, selDay)];
+            selTimeIdx = i;
+            selTime = times[i];
+            renderTimes();
+            renderSeats();
+        }
+
+        function renderSeats() {
+            let box = document.getElementById("seatList");
+            if (selDay == 0 || selTimeIdx == -1) {
+                box.innerHTML = '<li class="empty-msg">회차를 선택하면 잔여석이 표시돼요.</li>';
+                return;
+            }
+
+            let html = "";
+            for (let i = 0; i < show.seats.length; i++) {
+                let seed = selDay * 7 + selTimeIdx * 11 + i * 17 + 5;
+                let remain = seed - Math.floor(seed / 60) * 60;
+                if (remain < 8) remain = 0;
+
+                if (remain == 0) {
+                    html += `<li><span>${show.seats[i].grade}</span><strong class="soldout">매진</strong></li>`;
+                } else {
+                    html += `<li><span>${show.seats[i].grade}</span><strong>${remain} 석</strong></li>`;
+                }
+            }
+            box.innerHTML = html;
+        }
+
+        function showTab(n) {
+            let tabs = document.getElementsByClassName("detail-tab");
+            let panels = document.getElementsByClassName("tab-panel");
+            for (let i = 0; i < tabs.length; i++) {
+                if (i == n) {
+                    tabs[i].setAttribute("class", "detail-tab active");
+                    panels[i].setAttribute("class", "tab-panel active");
+                } else {
+                    tabs[i].setAttribute("class", "detail-tab");
+                    panels[i].setAttribute("class", "tab-panel");
+                }
+            }
+        }
+
+        function hideToast() {
+            document.getElementById("toast").style.display = "none";
+        }
+
+        function showToast(message) {
+            let toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.style.display = "block";
+            setTimeout(hideToast, 1800);
+        }
+
+        function toggleWish() {
+            wishOn = !wishOn;
+            let btn = document.getElementById("wishBtn");
+            if (wishOn) {
+                btn.setAttribute("class", "btn-ticket btn-outline btn-action active");
+                btn.querySelector(".wish-icon").innerText = "♥";
+                showToast("찜한 작품에 추가했어요");
+            } else {
+                btn.setAttribute("class", "btn-ticket btn-outline btn-action");
+                btn.querySelector(".wish-icon").innerText = "♡";
+                showToast("찜을 해제했어요");
+            }
+        }
+
+        function shareLink() {
+            prompt("아래 주소를 복사해서 공유하세요.", window.location.href);
+        }
+
+        /* ---------- 첫 화면 ---------- */
+        drawPrices();
+        drawDiscounts();
+        renderCalendar();
+    </script>
+</body>
+
+</html>
