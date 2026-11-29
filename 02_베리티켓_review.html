@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <head>
     <title>관객리뷰 - 베리티켓</title>
     <meta charset="utf-8">
@@ -6,6 +7,7 @@
     <link rel="stylesheet" href="02_베리티켓_style.css">
     <link rel="stylesheet" href="02_베리티켓_review.css">
 </head>
+
 <body id="top">
     <header>
         <div class="header-inner">
@@ -26,14 +28,16 @@
                     </nav>
                 </div>
             </div>
-            
+
             <div class="header-right">
                 <div class="header-search">
                     <form>
                         <input type="search" name="search" placeholder="작품 검색">
                         <button class="search-button">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
-                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
                             </svg>
                         </button>
                     </form>
@@ -49,12 +53,11 @@
     <main class="main-wrapper">
         <div class="review-title">
             <h2>관객 <span class="point-color">리뷰</span></h2>
-            <!-- <p class="review-intro">먼저 관람한 관객들의 생생한 후기를 확인해 보세요.</p> -->
         </div>
-        <input type="radio" name="category" id="category-all" class="filter-radio" checked>
-        <input type="radio" name="category" id="category-musical" class="filter-radio">
-        <input type="radio" name="category" id="category-play" class="filter-radio">
-        <input type="radio" name="category" id="category-photo" class="filter-radio">
+        <input type="radio" name="category" id="category-all" value="all" class="filter-radio" checked>
+        <input type="radio" name="category" id="category-musical" value="musical" class="filter-radio">
+        <input type="radio" name="category" id="category-play" value="play" class="filter-radio">
+        <input type="radio" name="category" id="category-photo" value="photo" class="filter-radio">
         <div class="filter-bar">
             <div class="category-tabs">
                 <label for="category-all">전체</label>
@@ -72,158 +75,101 @@
                 <a href="02_베리티켓_review-write.html" class="write-btn">리뷰 작성</a>
             </div>
         </div>
-
-        <section class="review-list">
-            
-            <article class="review-item musical photo" style="--date: 20261016; --star: 30; --like: 128;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 미드나잇 : 액터뮤지션 <span class="hot-badge">HOT</span></p>
-                        <p class="meta"><span class="rating">★★★☆☆ 3.0</span> · nig***** · 2026.10.16</p>
-                    </div>
-                </div>
-                <img src="res/02_midnight_review.png" alt="미드나잇 캐스팅보드 사진" class="review-photo">
-                <p class="rcontent">오랜만에 고지터를 봐서 굉장히 좋았습니다. 이전 시즌에서 약간의 변화가 있었으나 앤틀러스보다 액터뮤지션을 훨씬 더 좋아하는 나로서는 솔직히 제작사에 대해 많이 아쉬운 마음입니다. 인지도 높은 배우들로 구성된 캐스팅은 둘째치고, 공연장 크기가 너무 차이나게 비교되어 오히려 앤틀러스 무대가 심심해 보이네요. 저는 10년 전, 아직 미드나잇이 그냥 미드나잇만 존재하던 시절의 초연을 보고 이 공연의 팬이 됐어요.</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">128</b><b class="count-on">129</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261015; --star: 40; --like: 3;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 미드나잇 : 액터뮤지션</p>
-                        <p class="meta"><span class="rating">★★★★☆ 4.0</span> · mid***** · 2026.10.15</p>
-                    </div>
-                </div>
-                <p class="rcontent">재밌게 잘 봤습니다</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">3</b><b class="count-on">4</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261014; --star: 50; --like: 42;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_SweeneyTodd.png" alt="스위니토드 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 스위니토드 &lt;10주년&gt;</p>
-                        <p class="meta"><span class="rating">★★★★★ 5.0</span> · abc***** · 2026.10.14</p>
-                    </div>
-                </div>
-                <p class="rcontent">잔인한걸 싫어하는 분들은 거부감이 들 수 있으니 조심하시고, 신선한 충격?을 느끼고 싶으신 분들은 한번쯤 봐도 좋을 작품이라고 생각합니다!</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">42</b><b class="count-on">43</b></label>
-            </article>
-
-            <article class="review-item play" style="--date: 20261013; --star: 50; --like: 35;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_ProjectRwanda.png" alt="프로젝트 르완다 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">연극 · 프로젝트 르완다</p>
-                        <p class="meta"><span class="rating">★★★★★ 5.0</span> · rwa***** · 2026.10.13</p>
-                    </div>
-                </div>
-                <p class="rcontent">과거의 아픔을 잊지 않고, 현재를 살아가는 데 필요한 교훈을 얻을 수 있습니다. 많은 분들이 이 연극을 통해 깊은 감동과 생각할 거리를 얻으시길 바랍니다</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">35</b><b class="count-on">36</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261012; --star: 20; --like: 56;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 미드나잇 : 액터뮤지션</p>
-                        <p class="meta"><span class="rating">★★☆☆☆ 2.0</span> · sea***** · 2026.10.12</p>
-                    </div>
-                </div>
-                <p class="rcontent">3열 자리는 인간적으로 시야방해석 값 받아야 하는거 아닌가 싶다. 3열 중블 살짝 왼쪽쪽 앉았는데 쇼파왼쪽자리 1도 안보임. 비지터가 쇼파 한가운데에 앉으면 안보임. 쇼파 오른쪽은 겨우보임. 음향도 앞자리는 잘 안들림. 차라리 뒷자리로 스피커 음향이 잘 가던데. 극장 되게 희한함.</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">56</b><b class="count-on">57</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261011; --star: 50; --like: 18;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_SweeneyTodd.png" alt="스위니토드 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 스위니토드 &lt;10주년&gt;</p>
-                        <p class="meta"><span class="rating">★★★★★ 5.0</span> · swe***** · 2026.10.11</p>
-                    </div>
-                </div>
-                <p class="rcontent">너무 재밌어요.... 이렇게 재밌는 걸 왜 이제야 봤지</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">18</b><b class="count-on">19</b></label>
-            </article>
-
-            <article class="review-item play" style="--date: 20261009; --star: 40; --like: 7;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_ProjectRwanda.png" alt="프로젝트 르완다 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">연극 · 프로젝트 르완다</p>
-                        <p class="meta"><span class="rating">★★★★☆ 4.0</span> · the***** · 2026.10.09</p>
-                    </div>
-                </div>
-                <p class="rcontent">재밌어요 오랜만에 봐서 더 재밋었던 갓 같아요</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">7</b><b class="count-on">8</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261008; --star: 45; --like: 11;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_SweeneyTodd.png" alt="스위니토드 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 스위니토드 &lt;10주년&gt;</p>
-                        <p class="meta"><span class="rating">★★★★☆ 4.0</span> · tod***** · 2026.10.08</p>
-                    </div>
-                </div>
-                <p class="rcontent">잔인한걸 싫어하는 분들은 거부감이 들 수 있으니 조심하시고, 신선한 충격?을 느끼고 싶으신 분들은 한번쯤 봐도 좋을 작품이라고 생각합니다!</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">11</b><b class="count-on">12</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261007; --star: 50; --like: 2;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 미드나잇 : 액터뮤지션</p>
-                        <p class="meta"><span class="rating">★★★★★ 5.0</span> · kno***** · 2026.10.07</p>
-                    </div>
-                </div>
-                <p class="rcontent">재밌게 잘 봤습니다</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">2</b><b class="count-on">3</b></label>
-            </article>
-
-            <article class="review-item play" style="--date: 20261006; --star: 45; --like: 9;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_ProjectRwanda.png" alt="프로젝트 르완다 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">연극 · 프로젝트 르완다</p>
-                        <p class="meta"><span class="rating">★★★★☆ 4.0</span> · his***** · 2026.10.06</p>
-                    </div>
-                </div>
-                <p class="rcontent">과거의 아픔을 잊지 않고, 현재를 살아가는 데 필요한 교훈을 얻을 수 있습니다. 많은 분들이 이 연극을 통해 깊은 감동과 생각할 거리를 얻으시길 바랍니다</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">9</b><b class="count-on">10</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261005; --star: 40; --like: 5;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_SweeneyTodd.png" alt="스위니토드 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 스위니토드 &lt;10주년&gt;</p>
-                        <p class="meta"><span class="rating">★★★★☆ 4.0</span> · pie***** · 2026.10.05</p>
-                    </div>
-                </div>
-                <p class="rcontent">너무 재밌어요.... 이렇게 재밌는 걸 왜 이제야 봤지</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">5</b><b class="count-on">6</b></label>
-            </article>
-
-            <article class="review-item musical" style="--date: 20261004; --star: 25; --like: 21;">
-                <div class="review-header">
-                    <img src="res/02_Thumbnail_Midnight.png" alt="미드나잇 포스터" class="thumbnail">
-                    <div>
-                        <p class="category">뮤지컬 · 미드나잇 : 액터뮤지션</p>
-                        <p class="meta"><span class="rating">★★☆☆☆ 2.0</span> · vis***** · 2026.10.04</p>
-                    </div>
-                </div>
-                <p class="rcontent">3열 자리는 인간적으로 시야방해석 값 받아야 하는거 아닌가 싶다. 쇼파 왼쪽 자리가 하나도 안 보이고, 음향도 앞자리는 잘 안 들려요. 차라리 뒷자리를 추천합니다.</p>
-                <label class="like"><input type="checkbox"> ♥ 좋아요 <b class="count-off">21</b><b class="count-on">22</b></label>
-            </article>
-
-        </section>        
+    <section class="review-list" id="review-list"></section>
     </main>
-</body>
+    <script src="02_베리티켓_common.js"></script>
+    <script>
+        const reviewListBox = document.getElementById('review-list');
+        const sortSelect = document.getElementById('sort-select');
+        const radios = document.querySelectorAll('input[name="category"]');
 
+        let shows = [];
+        let reviews = [];
+        let likedIds = getLikedIds();
+
+        // 날짜가 최신인 순서, 날짜가 같으면 id가 큰(나중에 쓴) 리뷰가 위로
+        function byNew(a, b) {
+            return b.date.localeCompare(a.date) || b.id - a.id;
+        }
+
+        function render() {
+            const category = document.querySelector('input[name="category"]:checked').value;
+            const sort = sortSelect.value;
+
+            // 카테고리 필터
+            const list = reviews.filter(review => {
+                if (category === 'all') return true;
+                if (category === 'photo') return !!review.photo;
+                return findShow(shows, review.showId).type === category;
+            });
+
+            // 정렬
+            list.sort((a, b) => {
+                if (sort === 'high') return b.rating - a.rating || byNew(a, b);
+                if (sort === 'low') return a.rating - b.rating || byNew(a, b);
+                if (sort === 'like') return likeCount(b, likedIds) - likeCount(a, likedIds) || byNew(a, b);
+                return byNew(a, b);
+            });
+
+            // 화면에 출력
+            if (list.length === 0) {
+                reviewListBox.innerHTML = '<p class="empty-msg">아직 리뷰가 없어요.</p>';
+                return;
+            }
+            const hotIds = getHotIds(reviews, likedIds);
+            reviewListBox.innerHTML = list.map(review =>
+                reviewItemHtml(review, findShow(shows, review.showId), likedIds, { hot: hotIds.includes(review.id) })
+            ).join('');
+        }
+
+        for (const radio of radios) {
+            radio.addEventListener('change', render);
+        }
+        sortSelect.addEventListener('change', render);
+
+        // 좋아요 누르기
+        reviewListBox.addEventListener('change', event => {
+            if (event.target.type !== 'checkbox') return;
+
+            if (!isLoggedIn()) {
+                event.target.checked = false;
+                alert('로그인 후 좋아요를 누를 수 있어요.');
+                return;
+            }
+
+            const id = Number(event.target.dataset.id);
+            if (event.target.checked) {
+                likedIds.push(id);
+            } else {
+                likedIds = likedIds.filter(likedId => likedId !== id);
+            }
+            saveLikedIds(likedIds);
+
+            const review = reviews.find(r => r.id === id);
+            event.target.closest('.like').querySelector('.like-count').textContent = likeCount(review, likedIds);
+        });
+
+        // 더보기 / 접기
+        reviewListBox.addEventListener('click', event => {
+            if (!event.target.classList.contains('more-btn')) return;
+            const content = event.target.previousElementSibling;
+            content.classList.toggle('open');
+            event.target.textContent = content.classList.contains('open') ? '접기' : '더보기';
+        });
+
+        // 시작: reviews.json 불러오기
+        loadData()
+            .then(data => {
+                shows = data.shows;
+                reviews = data.reviews;
+                render();
+            })
+            .catch(error => {
+                reviewListBox.innerHTML = '<p class="empty-msg">리뷰를 불러오지 못했습니다.</p>';
+                console.error('[실패]', error);
+            });
+</script>
+</body>
     <footer>
         <div class="footer-logo">
             <img src="res/02_Logo3.png" alt="로고" class="logo">

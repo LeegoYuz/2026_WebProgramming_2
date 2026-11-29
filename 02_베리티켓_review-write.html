@@ -6,67 +6,189 @@
     <link rel="stylesheet" href="02_베리티켓_style.css">
     <link rel="stylesheet" href="02_베리티켓_review-write.css">
 </head>
-<header></header> <!-- mainPage header 복사 -->
 <body id="top">
-    <div class="main-wrapper">
-        <section class="page-title">
-            <h2>리뷰 <span>작성</span></h2>
-            <!-- <p>관람한 공연에 대한 솔직한 후기를 남겨주세요.</p> -->
-        </section>
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="02_베리티켓_index.html">
+                        <img src="res/02_Logo_1.png" alt="로고" class="logo">
+                    </a>
+                </div>
 
-        <!-- 백엔드가 없으니 등록하면 관객 리뷰 페이지로 돌아가게만 연결 -->
-        <form class="write-form" action="02_베리티켓_review.html">
-
-        <div class="form-row">
-            <label for="show">관람 작품</label>
-            <select id="show" name="show" required>
-                <option value="">작품을 선택하세요</option>
-                <option>뮤지컬 [미드나잇]</option>
-                <option>뮤지컬 [스위니토드]</option>
-                <option>뮤지컬 [오페라의 유령]</option>
-                <option>연극 [프로젝트 르완다]</option>
-            </select>
-        </div>
-        <div class="form-row">
-            <label for="date">관람일</label>
-            <input type="date" id="date" name="date" required>
-        </div>
-        <div class="form-row">
-            <span class="row-label">별점</span>
-            <div class="star-rating">
-                <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
-                <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
-                <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
-                <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
-                <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
-            </div>            
-        </div>
-        <div class="form-row">
-            <label for="oneline">한줄평</label>
-            <div class="field">
-                <input type="text" id="oneline" name="oneline" maxlength="30"
-                    placeholder="공연을 한 줄로 표현해 주세요" required>
-            <p class="hint">최대 30자</p> 
-            </div>           
-        </div>
-        <div class="form-row">
-            <label for="content">리뷰 내용</label>
-            <div class="field">
-                <textarea id="content" name="content" rows="8" minlength="20"></textarea>
+                <div class="header-nav">
+                    <nav>
+                        <ul>
+                            <a href="02_베리티켓_index.html">홈</a>
+                            <a href="_02_베리티켓product-list.html">작품</a>
+                            <a class="current-page" href="02_review.html">리뷰</a>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-search">
+                    <form>
+                        <input type="search" name="search" placeholder="작품 검색">
+                        <button class="search-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="header-others">
+                    <button>로그인</button>
+                    <button>회원가입</button>
+                </div>
             </div>
         </div>
-        <div class="form-row">
-            <label for="photo">사진 첨부</label>
-            <div class="field">
-                <input type="file" id="photo" name="photo" accept="image/*">
-            </div>
-        </div>
-        <div class="form-buttons">
-            <a href="02_베리티켓_review.html" class="btn-cancel">취소</a>
-            <button type="submit" class="btn-submit">등록하기</button>           
-        </div>
-    </form>
+    </header>
+<main>
+<section class="page-title">
+    <h2>리뷰 <span>작성</span></h2>
+</section>
+
+<form class="write-form" id="write-form">
+    <div class="form-row">
+        <label for="show">관람 작품</label>
+        <select id="show" name="show" required>
+            <option value="">작품을 선택하세요</option>
+            <!-- 작품 목록은 reviews.json 에서 채움 -->
+        </select>
     </div>
+    <div class="form-row">
+        <label for="date">관람일</label>
+        <input type="date" id="date" name="date" required>
+    </div>
+    <div class="form-row">
+        <span class="row-label">별점</span>
+        <div class="star-rating">
+            <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="oneline">한줄평</label>
+        <div class="field">
+            <input type="text" id="oneline" name="oneline" maxlength="30"
+                placeholder="공연을 한 줄로 표현해 주세요" required>
+            <p class="hint">최대 30자</p>
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="content">리뷰 내용</label>
+        <div class="field">
+            <textarea id="content" name="content" rows="8" minlength="20" required
+                placeholder="관람한 공연에 대한 솔직한 후기를 남겨주세요."></textarea>
+            <p class="hint"><span id="content-count">0</span>자 (20자 이상)</p>
+        </div>
+    </div>
+    <div class="form-row">
+        <label for="photo">사진 첨부</label>
+        <div class="field">
+            <input type="file" id="photo" name="photo" accept="image/*">
+            <p class="hint">1MB 이하 이미지 1장</p>
+        </div>
+    </div>
+    <div class="form-buttons">
+        <a href="02_베리티켓_review.html" class="btn-cancel">취소</a>
+        <button type="submit" class="btn-submit">등록하기</button>
+    </div>
+</form>
+</main>
+<script src="02_베리티켓_common.js"></script>
+<script>
+    if (!isLoggedIn()) {
+        alert('로그인 후 리뷰를 작성할 수 있어요.');
+        location.href = '02_베리티켓_login.html';
+    }
+
+    const form = document.getElementById('write-form');
+    const showSelect = document.getElementById('show');
+    const dateInput = document.getElementById('date');
+    const contentInput = document.getElementById('content');
+
+    // 관람일: 기본값은 오늘, 미래 날짜는 못 고르게
+    dateInput.value = todayString();
+    dateInput.max = todayString();
+
+    // 리뷰 내용 글자 수 표시
+    contentInput.addEventListener('input', () => {
+        document.getElementById('content-count').textContent = contentInput.value.length;
+    });
+
+    // 작품 선택 목록을 reviews.json 의 shows 로 채우기
+    fetch('02_베리티켓_reviews.json')
+        .then(response => response.json())
+        .then(data => {
+            for (const show of data.shows) {
+                const option = document.createElement('option');
+                option.value = show.id;
+                option.textContent = `${show.typeLabel} [${show.title}]`;
+                showSelect.appendChild(option);
+            }
+        })
+        .catch(error => {
+            console.error('[실패]', error);
+        });
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+
+        const photoFile = document.getElementById('photo').files[0];
+
+        if (!photoFile) {
+            saveReview('');
+            return;
+        }
+        if (photoFile.size > 1024 * 1024) {
+            alert('사진은 1MB 이하만 첨부할 수 있어요.');
+            return;
+        }
+        // 사진을 글자(data URL)로 바꿔서 localStorage 에 저장할 수 있게 함
+        const reader = new FileReader();
+        reader.addEventListener('load', () => {
+            saveReview(reader.result);
+        });
+        reader.readAsDataURL(photoFile);
+    });
+
+    function saveReview(photoData) {
+        const myReviews = getMyReviews();
+        const username = localStorage.getItem('username');
+
+        const newReview = {
+            id: Date.now(),
+            showId: showSelect.value,
+            writer: username, // 마이페이지에서 내 리뷰 찾을 때 사용
+            user: maskUsername(username), // 화면에 보이는 아이디 (abc*****)
+            date: dateInput.value,
+            rating: Number(form.elements['rating'].value),
+            likes: 0,
+            oneline: document.getElementById('oneline').value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (photoData) {
+            newReview.photo = photoData;
+            newReview.photoAlt = '리뷰 사진';
+        }
+
+        myReviews.push(newReview);
+        try {
+            localStorage.setItem('myReviews', JSON.stringify(myReviews));
+        } catch (error) {
+            alert('저장 공간이 부족해요. 사진을 빼거나 더 작은 사진으로 다시 시도해 주세요.');
+            return;
+        }
+        alert('리뷰가 등록되었습니다!');
+        location.href = '02_베리티켓_review.html';
+    }
+</script>
 </body>
     <footer>
         <div class="footer-logo">

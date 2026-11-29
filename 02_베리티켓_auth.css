@@ -1,0 +1,63 @@
+/* 로그인 / 회원가입 공통 서식 */
+.page-title { padding: 60px 0 30px; text-align: center; }
+.page-title h2 { font-size: 34px; font-weight: 800; }
+.page-title h2 span { color: var(--primary-color); }
+
+.auth-form {
+  max-width: 420px;
+  margin: 0 auto 100px;
+  padding-top: 10px;
+}
+.auth-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.auth-form label {
+  font-weight: 700;
+  font-size: 15px;
+}
+.auth-form input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.auth-form input:focus {
+  border-color: var(--primary-color);
+}
+.auth-form .hint {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  border-radius: 4px;
+  background: var(--primary-color);
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-submit:hover { opacity: 0.9; }
+
+.auth-link {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--subtext-color);
+}
+.auth-link a {
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: none;
+}

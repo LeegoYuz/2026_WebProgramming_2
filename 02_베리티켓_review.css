@@ -13,18 +13,6 @@
   color: var(--subtext-color);
 }
 
-/* 리뷰 작성 버튼 */
-.write-btn {
-  padding: 10px 20px;
-  border-radius: 4px;
-  background-color: var(--primary-color);
-  color: #fff;
-  text-decoration: none;
-}
-.write-btn:hover {
-  opacity: 0.85;
-}
-
 /* 기존 라디오 버튼 숨기기 */
 .filter-radio {
   display: none;
@@ -98,22 +86,6 @@ body:has(#category-photo:checked)   label[for="category-photo"] {
 .write-btn:hover {
   background-color: var(--primary-color);
 }
-
-/* 선택한 탭에 해당하지 않는 리뷰 숨기기 */
-body:has(#category-musical:checked) .review-item:not(.musical),
-body:has(#category-play:checked)    .review-item:not(.play),
-body:has(#category-photo:checked)   .review-item:not(.photo) {
-  display: none;
-}
-
-/* option을 가진 main-wrapper 안의 리뷰
-   clalc(): CSS안에서 계산 해주는 함수
-   -1: 순서를 뒤집기 위해 곱하는 것
-   flex의 order는 오름차순으로 정렬 -> 낮은 별점순은 변화 x */
-.main-wrapper:has(#sort-select option[value="new"]:checked)  .review-item { order: calc(var(--date) * -1); }
-.main-wrapper:has(#sort-select option[value="high"]:checked) .review-item { order: calc(var(--star) * -1); }
-.main-wrapper:has(#sort-select option[value="low"]:checked)  .review-item { order: var(--star); }
-.main-wrapper:has(#sort-select option[value="like"]:checked) .review-item { order: calc(var(--like) * -1); }
 
 /* 정렬: flex의 order 값으로 화면 순서 바꾸기 */
 .review-list {
@@ -209,17 +181,73 @@ body:has(#category-photo:checked)   .review-item:not(.photo) {
 .like input {
   display: none; /* 기존 체크박스 숨김 */
 }
-.like .count-on {
-  display: none; /* 평소엔 원래 숫자 */
-}
 /* 눌렀을 때 */
 .like:has(input:checked) {
   border-color: var(--primary-color);
   background-color: var(--primary-color);
   color: #fff;
 }
-.like:has(input:checked) .count-off { display: none; }
-.like:has(input:checked) .count-on  { display: inline; }
+
+/* 한줄평 */
+.review-item .oneline {
+  margin: 0 0 8px;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+/* 본문이 길면 4줄까지만 보여주기 */
+.review-item .rcontent {
+  white-space: pre-line; /* 작성할 때 줄바꿈한 그대로 보이기 */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.review-item .rcontent.open { /* 더보기 누르면 전부 보이기 */
+  display: block;
+}
+.more-btn {
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 0.85em;
+  color: var(--subtext-color);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* 좋아요 + 삭제 버튼 줄 */
+.review-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.delete-btn {
+  margin-top: 14px;
+  padding: 5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: #fff;
+  font-family: inherit;
+  font-size: 0.85em;
+  color: var(--subtext-color);
+  cursor: pointer;
+}
+.delete-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* 리뷰가 없을 때 문구 */
+.empty-msg {
+  margin: 0;
+  padding: 60px 0;
+  text-align: center;
+  color: var(--subtext-color);
+}
 
 /* 화면이 좁을 때 */
 @media (max-width: 800px) {

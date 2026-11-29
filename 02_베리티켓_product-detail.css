@@ -1,0 +1,570 @@
+.detail-wrapper {
+  padding-bottom: 20px;
+}
+
+.point-color {
+  color: var(--primary-color);
+}
+
+/* 상단: 포스터 + 작품 정보 */
+.detail-top {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.detail-poster .thumbnail {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  display: block;
+}
+
+.detail-info {
+  min-width: 0;
+}
+
+/* 뱃지 */
+.badge-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  font-size: 0.75em;
+  font-family: 'Pretendard6';
+  border-radius: 12px;
+}
+.badge-primary {
+  color: var(--background-color);
+  background-color: var(--primary-color);
+}
+.badge-outline {
+  color: var(--primary-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--primary-color);
+}
+
+/* 제목 줄 */
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--text-color);
+}
+.detail-title {
+  margin: 0;
+  font-size: 1.7em;
+  line-height: 1.3;
+}
+.btn-icon {
+  flex-shrink: 0;
+  padding: 6px;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-icon:hover {
+  color: var(--primary-color);
+}
+
+.detail-info .rating {
+  margin: 10px 0 16px 0;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+.rating-count {
+  margin-left: 6px;
+  font-size: 0.85em;
+  font-weight: normal;
+  color: var(--subtext-color);
+}
+
+/* 장소 / 기간 / 관람시간 / 관람등급 */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 40px;
+  margin: 0;
+  padding: 0 0 18px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.info-row {
+  display: flex;
+  gap: 24px;
+}
+.info-row dt {
+  flex-shrink: 0;
+  width: 60px;
+  color: var(--subtext-color);
+}
+.info-row dd {
+  margin: 0;
+  color: var(--text-color);
+}
+
+/* 가격 / 할인 */
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  padding-top: 18px;
+}
+.price-col {
+  display: flex;
+  gap: 24px;
+}
+.price-label {
+  flex-shrink: 0;
+  width: 60px;
+  color: var(--subtext-color);
+}
+.price-body {
+  min-width: 0;
+}
+.price-list,
+.discount-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95em;
+}
+.price-list .grade {
+  display: inline-block;
+  width: 44px;
+  color: var(--subtext-color);
+}
+.price-list strong,
+.discount-list strong {
+  font-family: 'Pretendard6';
+  color: var(--text-color);
+}
+.discount-list strong {
+  color: var(--primary-color);
+}
+.more-toggle {
+  margin-top: 10px;
+  padding: 0;
+  font-family: 'Pretendard5';
+  font-size: 0.8em;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--text-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.more-toggle:hover {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+/* 예매 패널 */
+.booking {
+  display: grid;
+  grid-template-columns: 1.1fr 1.1fr 0.8fr;
+  margin-top: 40px;
+  background-color: var(--background-color);
+  border: 1px solid var(--text-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+.booking-step {
+  padding: 24px;
+  border-right: 1px solid var(--border-color);
+}
+.booking-step:last-child {
+  border-right: 0;
+}
+.step-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+.step-no {
+  font-size: 0.85em;
+  font-family: 'Pretendard6';
+  color: var(--primary-color);
+}
+.step-title strong {
+  font-size: 1em;
+}
+
+/* 달력 */
+.step-date .step-head {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.step-date .step-title {
+  flex-shrink: 0;
+}
+.calendar-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: 'Pretendard6';
+}
+.cal-nav button {
+  width: 28px;
+  height: 28px;
+  font-size: 1.2em;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.cal-nav button:hover:not(:disabled) {
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+}
+.cal-nav button:disabled {
+  color: var(--border-color);
+  cursor: default;
+}
+.calendar {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.calendar th {
+  padding: 4px 0 8px 0;
+  font-size: 0.8em;
+  font-family: 'Pretendard5';
+  color: var(--subtext-color);
+}
+.calendar th.sun,
+.cal-day.sun {
+  color: var(--primary-color);
+}
+.calendar th.sat,
+.cal-day.sat {
+  color: #3b6fd0;
+}
+.calendar td {
+  padding: 2px 0;
+}
+.cal-day {
+  width: 30px;
+  height: 30px;
+  font-family: 'Pretendard5';
+  font-size: 0.85em;
+  color: var(--text-color);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.cal-day.available:hover {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
+.cal-day.disabled {
+  color: var(--border-color);
+  cursor: default;
+}
+.cal-day.selected,
+.cal-day.selected:hover {
+  color: var(--background-color);
+  background-color: var(--primary-color);
+}
+
+/* 회차 */
+.time-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.time-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: left;
+  font-family: 'Pretendard5';
+  color: var(--text-color);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.time-item strong {
+  font-size: 1.05em;
+}
+.time-item span {
+  font-size: 0.8em;
+  color: var(--subtext-color);
+}
+.time-item:hover {
+  border-color: var(--primary-color);
+}
+.time-item.selected {
+  border: 2px solid var(--primary-color);
+  padding: 11px 13px;
+  background-color: var(--secondary-color);
+}
+
+/* 예매가능좌석 */
+.step-seat {
+  background-color: var(--secondary-color);
+}
+.seat-title {
+  margin: 0 0 14px 0;
+  font-size: 0.95em;
+}
+.seat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.9em;
+}
+.seat-list li {
+  display: flex;
+  justify-content: space-between;
+}
+.seat-list li strong {
+  font-family: 'Pretendard6';
+}
+.seat-list li strong.soldout {
+  color: var(--subtext-color);
+}
+.empty-msg {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--subtext-color);
+}
+
+/* 하단 버튼 */
+.booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* 티켓 사이트 연결 버튼 */
+.btn-ticket {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 9px 16px;
+  font-family: 'Pretendard6';
+  font-size: 0.85em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--background-color);
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-ticket:hover {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+}
+.btn-ticket.btn-outline {
+  background-color: var(--background-color);
+  color: var(--primary-color);
+}
+.btn-ticket.btn-outline:hover {
+  background-color: var(--primary-color);
+  color: var(--background-color);
+}
+.btn-ticket.btn-outline.active {
+  background-color: var(--secondary-color);
+}
+.btn-action {
+  min-width: 220px;
+  padding: 16px 0;
+  font-size: 1em;
+}
+.btn-buy {
+  min-width: 340px;
+}
+
+.booking-notice {
+  margin: 12px 0 0 0;
+  text-align: right;
+  font-size: 0.75em;
+  line-height: 1.5;
+  color: var(--subtext-color);
+}
+
+/* 탭 */
+.detail-tabs {
+  display: flex;
+  margin-top: 50px;
+  border-bottom: 1px solid var(--border-color);
+}
+.detail-tab {
+  flex: 1;
+  padding: 16px 0;
+  font-family: 'Pretendard5';
+  font-size: 1em;
+  color: var(--subtext-color);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.detail-tab:hover {
+  color: var(--primary-color);
+}
+.detail-tab.active {
+  font-family: 'Pretendard6';
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+.tab-panel {
+  display: none;
+  padding: 30px 0;
+}
+.tab-panel.active {
+  display: block;
+}
+.tab-panel h2 {
+  margin: 24px 0 12px 0;
+  font-size: 1.2em;
+}
+.tab-panel h2:first-child {
+  margin-top: 0;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--text-color);
+}
+.detail-table th,
+.detail-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+}
+.detail-table th {
+  width: 140px;
+  color: var(--subtext-color);
+  font-family: 'Pretendard5';
+  background-color: var(--secondary-color);
+}
+
+.detail-intro-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 20px 0 0 0;
+  border-radius: 4px;
+}
+
+/* 출연진 */
+.cast-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.cast-item {
+  width: 120px;
+  text-align: center;
+}
+.cast-avatar {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6em;
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+}
+.cast-name {
+  margin: 0;
+  font-family: 'Pretendard6';
+}
+.cast-role {
+  margin: 0;
+  font-size: 0.85em;
+  color: var(--subtext-color);
+}
+
+/* 리뷰 */
+.detail-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.detail-review {
+  padding: 16px 20px;
+  background-color: var(--secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.detail-review .rating {
+  margin: 0;
+  font-size: 0.9em;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+.detail-review .rmain {
+  margin: 4px 0;
+  font-size: 1.1em;
+  color: var(--primary-color);
+}
+.detail-review .rcontent {
+  margin: 0;
+  font-size: 0.9em;
+}
+.detail-review .ruser {
+  margin: 6px 0 0 0;
+  font-size: 0.8em;
+  color: var(--subtext-color);
+}
+.review-more {
+  margin-top: 20px;
+}
+
+/* 복사 알림 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  font-size: 0.9em;
+  color: var(--background-color);
+  background-color: var(--text-color);
+  border-radius: 20px;
+  z-index: 100;
+}

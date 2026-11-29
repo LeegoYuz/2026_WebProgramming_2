@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<head>
+    <title>관객리뷰 - 베리티켓</title>
+    <meta charset="utf-8">
+    <meta name="author" content="이세나">
+    <link rel="stylesheet" href="02_베리티켓_style.css">
+    <link rel="stylesheet" href="02_베리티켓_auth.css">
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="02_베리티켓_index.html">
+                        <img src="res/02_Logo_1.png" alt="로고" class="logo">
+                    </a>
+                </div>
+
+                <div class="header-nav">
+                    <nav>
+                        <ul>
+                            <a href="02_베리티켓_index.html">홈</a>
+                            <a href="02_베리티켓_product-lIst.html">작품</a>
+                            <a class="current-page" href="02_베리티켓_review.html">리뷰</a>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-search">
+                    <form>
+                        <input type="search" name="search" placeholder="작품 검색">
+                        <button class="search-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="header-others">
+                    <button>로그인</button>
+                    <button>회원가입</button>
+                </div>
+            </div>
+        </div>
+    </header>
+<main>
+<section class="page-title">
+    <h2>회원 <span>가입</span></h2>
+</section>
+
+<form class="auth-form" id="signup-form">
+    <div class="form-row">
+        <label for="username">아이디</label>
+        <input type="text" id="username" minlength="4" maxlength="15" required>
+        <p class="hint">4~15자</p>
+    </div>
+    <div class="form-row">
+        <label for="password">비밀번호</label>
+        <input type="password" id="password" minlength="4" required>
+        <p class="hint">4자 이상</p>
+    </div>
+    <div class="form-row">
+        <label for="password2">비밀번호 확인</label>
+        <input type="password" id="password2" required>
+    </div>
+    <div class="form-row">
+        <label for="name">이름</label>
+        <input type="text" id="name" required>
+    </div>
+    <button type="submit" class="btn-submit">가입하기</button>
+    <p class="auth-link">이미 회원이세요? <a href="02_베리티켓_login.html">로그인</a></p>
+</form>
+</main>
+<script src="02_베리티켓_common.js"></script>
+<script type="module">
+    import { UserStore } from './js/02_베리티켓_models.js';
+    import { users } from './js/02_베리티켓_sample-data.js';
+
+    const userStore = new UserStore();
+    userStore.seed(users); // 처음 한 번만 샘플 회원 넣기
+    const form = document.getElementById('signup-form');
+
+    form.addEventListener('submit', event => {
+        event.preventDefault(); // 페이지 이동 막고 내 코드 실행
+
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        const password2 = document.getElementById('password2').value;
+        const name = document.getElementById('name').value.trim();
+
+        // 비밀번호 확인
+        if (password !== password2) {
+            alert('비밀번호가 서로 달라요.');
+            return;
+        }
+
+        // 회원 추가 (같은 아이디가 있으면 null)
+        const newUser = userStore.signup(username, password, name);
+        if (!newUser) {
+            alert('이미 사용 중인 아이디예요.');
+            return;
+        }
+
+        alert('회원가입이 완료되었습니다!');
+        location.href = '02_베리티켓_login.html';
+    });
+</script>
+</body>
+<footer>
+    <div class="footer-logo">
+        <img src="res/02_Logo_3.png" alt="로고" class="logo">
+    </div>
+    <p>(주)베리티켓 | 대표 홍길동 | 사업자등록번호 123-45-67890</p>
+    <p>서비스 이용약관 | 개인정보 처리방침 | 회사 정보</p>
+    <p>고객센터 전화번호 1111-1111</p>
+    <p>© 2026 BERRYTICKET. All rights reserved.</p>
+    <a href="#top" id="scrollTopBtn" title="최상단 바로가기">▲</a>
+</footer>
+</html>
