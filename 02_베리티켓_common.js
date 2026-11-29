@@ -22,7 +22,7 @@ function logout() {
     localStorage.removeItem('username');
     localStorage.removeItem('isLoggedIn');
     alert('로그아웃 되었습니다.');
-    location.href = 'index.html';
+    location.href = '02_베리티켓_index.html';
 }
 
 function getLikedIds() {
@@ -56,7 +56,7 @@ function getMyReviews() {
 
 // reviews.json + 사용자가 쓴 리뷰를 합쳐서 돌려줌
 function loadData() {
-    return fetch('reviews.json')
+    return fetch('02_베리티켓_reviews.json')
         .then(response => {
             if (!response.ok) throw new Error('HTTP ' + response.status);
             return response.json();
@@ -90,7 +90,7 @@ function formatDate(date){
 function todayString(){
     const now = new Date();
     const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = Sting(now.getDate()).padStart(2, '0');
+    const day = Sting(now.getDate().padStart(2, '0'));
     return now.getFullYear() + '-' + month + '-' + day;
 }
 
@@ -140,11 +140,11 @@ function setupHeader() {
     box.innerHTML = '';
 
     if (isLoggedIn()) {
-        addHeaderButton(box, '마이페이지', () => location.href = 'mypage.html');
+        addHeaderButton(box, '마이페이지', () => location.href = '02_베리티켓_mypage.html');
         addHeaderButton(box, '로그아웃', logout);
     } else {
-        addHeaderButton(box, '로그인', () => location.href = 'login.html');
-        addHeaderButton(box, '회원가입', () => location.href = 'signup.html');
+        addHeaderButton(box, '로그인', () => location.href = '02_베리티켓_login.html');
+        addHeaderButton(box, '회원가입', () => location.href = '02_베리티켓_signup.html');
     }
 }
 
