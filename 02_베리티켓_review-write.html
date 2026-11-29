@@ -105,7 +105,7 @@
 <script>
     if (!isLoggedIn()) {
         alert('로그인 후 리뷰를 작성할 수 있어요.');
-        location.href = 'login.html';
+        location.href = '02_베리티켓_login.html';
     }
 
     const form = document.getElementById('write-form');
@@ -123,7 +123,7 @@
     });
 
     // 작품 선택 목록을 reviews.json 의 shows 로 채우기
-    fetch('reviews.json')
+    fetch('02_베리티켓_reviews.json')
         .then(response => response.json())
         .then(data => {
             for (const show of data.shows) {
