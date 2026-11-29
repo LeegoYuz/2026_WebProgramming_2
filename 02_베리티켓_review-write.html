@@ -6,21 +6,22 @@
     <link rel="stylesheet" href="02_베리티켓_style.css">
     <link rel="stylesheet" href="02_베리티켓_review-write.css">
 </head>
+<body id="top">
     <header>
         <div class="header-inner">
             <div class="header-left">
                 <div class="header-logo">
-                    <a href="index.html">
-                        <img src="res/logo_1.png" alt="로고" class="logo">
+                    <a href="02_베리티켓_index.html">
+                        <img src="res/02_Logo_1.png" alt="로고" class="logo">
                     </a>
                 </div>
 
                 <div class="header-nav">
                     <nav>
                         <ul>
-                            <a href="index.html">홈</a>
-                            <a href="product-list.html">작품</a>
-                            <a class="current-page" href="review.html">리뷰</a>
+                            <a href="02_베리티켓_index.html">홈</a>
+                            <a href="_02_베리티켓product-list.html">작품</a>
+                            <a class="current-page" href="02_review.html">리뷰</a>
                         </ul>
                     </nav>
                 </div>
@@ -95,12 +96,12 @@
         </div>
     </div>
     <div class="form-buttons">
-        <a href="review.html" class="btn-cancel">취소</a>
+        <a href="02_베리티켓_review.html" class="btn-cancel">취소</a>
         <button type="submit" class="btn-submit">등록하기</button>
     </div>
 </form>
 </main>
-<script src="common.js"></script>
+<script src="02_베리티켓_common.js"></script>
 <script>
     if (!isLoggedIn()) {
         alert('로그인 후 리뷰를 작성할 수 있어요.');
@@ -188,66 +189,6 @@
         location.href = '02_베리티켓_review.html';
     }
 </script>
-<body id="top">
-    <div class="main-wrapper">
-        <section class="page-title">
-            <h2>리뷰 <span>작성</span></h2>
-            <!-- <p>관람한 공연에 대한 솔직한 후기를 남겨주세요.</p> -->
-        </section>
-
-<<<<<<< ours
-        <form class="write-form" id="write-form">
-=======
-        <!-- 백엔드가 없으니 등록하면 관객 리뷰 페이지로 돌아가게만 연결 -->
-        <form class="write-form" action="02_베리티켓_review.html">
->>>>>>> theirs
-
-        <div class="form-row">
-            <label for="show">관람 작품</label>
-            <select id="show" name="show" required>
-                <option value="">작품을 선택하세요</option>
-            </select>
-        </div>
-        <div class="form-row">
-            <label for="date">관람일</label>
-            <input type="date" id="date" name="date" required>
-        </div>
-        <div class="form-row">
-            <span class="row-label">별점</span>
-            <div class="star-rating">
-                <input type="radio" id="star5" name="rating" value="5" required><label for="star5">★</label>
-                <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
-                <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
-                <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
-                <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
-            </div>            
-        </div>
-        <div class="form-row">
-            <label for="oneline">한줄평</label>
-            <div class="field">
-                <input type="text" id="oneline" name="oneline" maxlength="30"
-                    placeholder="공연을 한 줄로 표현해 주세요" required>
-            <p class="hint">최대 30자</p> 
-            </div>           
-        </div>
-        <div class="form-row">
-            <label for="content">리뷰 내용</label>
-            <div class="field">
-                <textarea id="content" name="content" rows="8" minlength="20"></textarea>
-            </div>
-        </div>
-        <div class="form-row">
-            <label for="photo">사진 첨부</label>
-            <div class="field">
-                <input type="file" id="photo" name="photo" accept="image/*">
-            </div>
-        </div>
-        <div class="form-buttons">
-            <a href="02_베리티켓_review.html" class="btn-cancel">취소</a>
-            <button type="submit" class="btn-submit">등록하기</button>           
-        </div>
-    </form>
-    </div>
 </body>
     <footer>
         <div class="footer-logo">
