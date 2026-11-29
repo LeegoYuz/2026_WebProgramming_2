@@ -77,11 +77,16 @@
 </form>
 </main>
 <script src="02_베리티켓_common.js"></script>
-<script>
+<script type="module">
+    import { UserStore } from './js/02_베리티켓_models.js';
+    import { users } from './js/02_베리티켓_sample-data.js';
+
+    const userStore = new UserStore();
+    userStore.seed(users); // 처음 한 번만 샘플 회원 넣기
     const form = document.getElementById('signup-form');
 
     form.addEventListener('submit', event => {
-        event.preventDefault();   // 페이지 이동 막고 내 코드 실행
+        event.preventDefault(); // 페이지 이동 막고 내 코드 실행
 
         const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value;
@@ -94,26 +99,12 @@
             return;
         }
 
-        // 기존 회원 목록 가져오기 (없으면 빈 배열)
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-
-        // 같은 아이디가 있는지 확인
-        const sameUser = users.find(user => user.username === username);
-        if (sameUser) {
+        // 회원 추가 (같은 아이디가 있으면 null)
+        const newUser = userStore.signup(username, password, name);
+        if (!newUser) {
             alert('이미 사용 중인 아이디예요.');
             return;
         }
-
-        // 새 회원 추가하고 저장
-        const newUser = {
-            id: Date.now(), // 탈퇴한 회원이 있어도 id가 겹치지 않게
-            username: username,
-            password: password,
-            name: name,
-            joinDate: todayString() //가입일 (마이페이지에 표시)
-        };
-        users.push(newUser);
-        localStorage.setItem('users', JSON.stringify(users));
 
         alert('회원가입이 완료되었습니다!');
         location.href = '02_베리티켓_login.html';

@@ -64,7 +64,13 @@
 </form>
 </main>
 <script src="02_베리티켓_common.js"></script>
-<script>
+<script type="module">
+    import { UserStore } from './js/02_베리티켓_models.js';
+    import { users } from './js/02_베리티켓_sample-data.js';
+
+    const userStore = new UserStore();
+    userStore.seed(users); // 처음 한 번만 샘플 회원 넣기
+
     // 이미 로그인했으면 마이페이지로
     if (isLoggedIn()) {
         location.href = '02_베리티켓_mypage.html';
@@ -78,19 +84,12 @@
         const username = document.getElementById('username').value.trim();
         const password = document.getElementById('password').value;
 
-        // 회원 목록 가져오기
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-
-        // 아이디와 비밀번호가 둘 다 맞는 회원 찾기
-        const user = users.find(user => user.username === username && user.password === password);
+        // 아이디,비밀번호 확인 + 로그인 상태 저장 (UserStore)
+        const user = userStore.login(username, password);
         if (!user) {
             alert('아이디 또는 비밀번호가 맞지 않아요.');
             return;
         }
-
-        // 로그인 상태 저장 (수업 실습과 같은 방식)
-        localStorage.setItem('username', user.username);
-        localStorage.setItem('isLoggedIn', 'true');
 
         alert(user.name + '님 환영합니다!');
         location.href = '02_베리티켓_index.html';

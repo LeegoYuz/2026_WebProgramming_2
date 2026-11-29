@@ -83,7 +83,13 @@
     <section class="review-list" id="my-list"></section>
 </main>
 <script src="02_베리티켓_common.js"></script>
-<script>
+<script type="module">
+    import { UserStore } from './js/02_베리티켓_models.js';
+    import { users } from './js/02_베리티켓_sample-data.js';
+
+    const userStore = new UserStore();
+    userStore.seed(users); // 처음 한 번만 샘플 회원 넣기
+
     const loginUser = getLoginUser();
 
     if (!loginUser) {
@@ -173,15 +179,7 @@
     document.getElementById('withdraw-btn').addEventListener('click', () => {
         if (!confirm('정말 탈퇴할까요? 작성한 리뷰도 함께 삭제됩니다.')) return;
 
-        const users = JSON.parse(localStorage.getItem('users')) || [];
-        localStorage.setItem('users', JSON.stringify(users.filter(user => user.username !== loginUser.username)));
-
-        const myReviews = getMyReviews().filter(review => review.writer !== loginUser.username);
-        localStorage.setItem('myReviews', JSON.stringify(myReviews));
-
-        localStorage.removeItem('likedReviews_' + loginUser.username);
-        localStorage.removeItem('username');
-        localStorage.removeItem('isLoggedIn');
+        userStore.withdraw(loginUser.username);
 
         alert('탈퇴되었습니다. 그동안 이용해 주셔서 감사합니다.');
         location.href = '02_베리티켓_index.html';
