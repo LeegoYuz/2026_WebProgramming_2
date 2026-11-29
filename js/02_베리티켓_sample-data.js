@@ -1,5 +1,5 @@
-import { Performance, Review, User } from "./models.js";
-import { CATEGORY } from "./models.js";
+import { Performance, Review, User } from "./02_베리티켓_models.js";
+import { CATEGORY } from "./02_베리티켓_models.js";
 
 export const performances = [
     new Performance(
@@ -197,4 +197,7 @@ export const reviews = [
     )
 ];
 
-// export const users = [...];
+export const users = [
+    new User(1, "sena05", "1234", "이세나", "2026-10-01"),
+    new User(2, "test1234", "test", "테스트", "2026-11-01")
+];
