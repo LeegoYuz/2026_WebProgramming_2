@@ -54,9 +54,8 @@ function getMyReviews() {
     return JSON.parse(localStorage.getItem('myReviews')) || [];
 }
 
-// reviews.json + 사용자가 쓴 리뷰를 합쳐서 돌려줌
-function loadData() {
-    return fetch('02_베리티켓_reviews.json')
+export function loadData() {
+    return fetch('./02_베리티켓_reviews.json')
         .then(response => {
             if (!response.ok) throw new Error('HTTP ' + response.status);
             return response.json();
@@ -90,7 +89,7 @@ function formatDate(date){
 function todayString(){
     const now = new Date();
     const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = Sting(now.getDate().padStart(2, '0'));
+    const day = String(now.getDate()).padStart(2, '0');
     return now.getFullYear() + '-' + month + '-' + day;
 }
 
@@ -155,4 +154,9 @@ function addHeaderButton(box, text, onClick) {
     box.appendChild(button);
 }
 
-setupHeader();
+// 공연 카드 그리는 함수
+import { createProductCard } from './02_베리티켓_components.js';
+function renderProductList(container, products) {
+    container.innerHTML =
+        products.map(createProductCard).join('');
+}

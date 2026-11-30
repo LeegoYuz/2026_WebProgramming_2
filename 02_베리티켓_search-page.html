@@ -1,0 +1,58 @@
+<!-- 플레이스홀더 -->
+
+<!DOCTYPE html>
+    <head>
+        <title>검색 결과 - 베리티켓</title>
+        <meta charset="utf-8">
+        <meta name="author" content="박지우">
+        <link rel="stylesheet" href="02_베리티켓_style.css">
+    </head>
+
+    <header>
+        <div id="header-placeholder"></div>
+    </header>
+    
+    <body id="top">
+    <div class="main-wrapper">
+        <section class="title-upper">
+            <h2><span class="point-color">검색</span> 결과</h2>
+        </section>
+        
+        <section class="product-list" id="product-list"></section>
+
+        <script type="module">
+            import { performances } from "./js/02_베리티켓_sample-data.js";
+            import { createProductCard } from "./js/02_베리티켓_components.js";
+
+            const productList = document.getElementById("product-list");
+
+            const params = new URLSearchParams(window.location.search);
+            const searchResultIds = (params.get("ids") || "")
+                .split(",")
+                .filter(id => id !== "")
+                .map(Number);
+
+            const filteredPerformances = performances.filter(performance => // URL로 전달받은 ID에 해당하는 공연만 필터링
+                searchResultIds.includes(performance.id)
+            );
+
+            productList.innerHTML = filteredPerformances
+                .map(performance => createProductCard(performance))
+                .join("");
+        </script>
+    </div>
+    </body>
+
+    <footer>
+        <div class="footer-logo">
+            <img src="res/02_Logo3.png" alt="로고" class="logo">
+        </div>
+        <div>
+            <p>(주)베리티켓 | 대표 홍길동 | 사업자등록번호 123-45-67890</p>
+            <p>서비스 이용약관 | 개인정보 처리방침 | 회사 정보</p>
+            <p>고객센터 전화번호 1111-1111</p>
+        </div>
+        <p>© 2026 BERRYTICKET. All rights reserved.</p>
+        <a href="#top" id="scrollTopBtn" title="최상단 바로가기">▲</a>
+    </footer>
+</html>

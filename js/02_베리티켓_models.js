@@ -1,7 +1,7 @@
 // 공연 분류
 export const CATEGORY = Object.freeze({
-    MUSICAL: 0,
-    PLAY: 1
+    MUSICAL: "뮤지컬",
+    PLAY: "연극"
     // 분류 필요 시 추가
 });
 
@@ -10,7 +10,7 @@ export class Performance {
     /**
      * @param {number} id   // 고유 id (Primal Key)
      * @param {string} title    // 제목
-     * @param {number} category // 카테고리 (위 CATEGORY를 참조하기 위한 인덱스 넘버로 관리, 뮤지컬 -> 0 등)
+     * @param {number} category // 카테고리 (CATEGORY.MUSICAL 등 CATEGORY에서 참조)
      * @param {string} description  // 극 설명
      * @param {number} averageRating    // 평균 별점 (0~5 사이 실수)
      * @param {number} price    // 가격
@@ -93,118 +93,5 @@ export class Review {
 
 // 유저 클래스
 export class User {
-    /**
-     * @param {number} id // 고유 id (Primary Key)
-     * @param {string} username // 로그인 아이디 (Review의 userId가 참조)
-     * @param {string} password // 비밀번호
-     * @param {string} name // 이름
-     * @param {string} joinDate // 가입일 (yyyy-mm-dd)
-     */
-    constructor(id, username, password, name, joinDate) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.name = name;
-        this.joinDate = joinDate;
-    }
-
-    // 비밀번호가 맞는지 확인
-    checkPassword(password) {
-        return this.password === password;
-    }
-
-    // 화면에 보여줄 가린 아이디 'berry123' → 'ber*****'
-    maskedUsername() {
-        return this.username.slice(0, 3) + '*****';
-    }
-}
-
-// 유저 데이터 관리 클래스 (localStorage에 저장)
-// users: 회원 목록
-// username: 지금 로그인한 아이디
-// isLoggedIn: 'true'이면 로그인 상태
-// likedReviews_아이디: 그 아이디가 좋아요 누른 리뷰 id 목록
-export class UserStore {
-    constructor() {
-        this.usersKey = 'users';
-        this.loginKey = 'username';
-        this.loggedInKey = 'isLoggedIn';
-    }
-
-    // 오늘 날짜 (yyyy-mm-dd)
-    static today() {
-        const now = new Date();
-        const month = String(now.getMonth() + 1).padStart(2, '0');
-        const day = String(now.getDate()).padStart(2, '0');
-        return now.getFullYear() + '-' + month + '-' + day;
-    }
-
-    // 저장된 회원 전부 (User 객체 배열)
-    getAll() {
-        const list = JSON.parse(localStorage.getItem(this.usersKey)) || [];
-        return list.map(u => new User(u.id, u.username, u.password, u.name, u.joinDate));
-    }
-
-    saveAll(users) {
-        localStorage.setItem(this.usersKey, JSON.stringify(users));
-    }
-
-    // 아이디로 회원 찾기 (없으면 null)
-    find(username) {
-        return this.getAll().find(user => user.username === username) || null;
-    }
-
-    // 저장된 회원이 하나도 없을 때만 샘플 회원 넣기
-    seed(sampleUsers) {
-        if (this.getAll().length === 0) {
-            this.saveAll(sampleUsers);
-        }
-    }
-
-    // 회원가입: 성공하면 User, 같은 아이디가 있으면 null
-    signup(username, password, name) {
-        if (this.find(username)) return null;
-
-        const users = this.getAll();
-        const newUser = new User(Date.now(), username, password, name, UserStore.today());
-        users.push(newUser);
-        this.saveAll(users);
-        return newUser;
-    }
-
-    // 로그인: 성공하면 User, 실패하면 null
-    login(username, password) {
-        const user = this.find(username);
-        if (!user || !user.checkPassword(password)) return null;
-
-        localStorage.setItem(this.loginKey, user.username);
-        localStorage.setItem(this.loggedInKey, 'true');
-        return user;
-    }
-
-    logout() {
-        localStorage.removeItem(this.loginKey);
-        localStorage.removeItem(this.loggedInKey);
-    }
-
-    isLoggedIn() {
-        return localStorage.getItem(this.loggedInKey) === 'true';
-    }
-
-    // 로그인한 회원 (로그인 안 했으면 null)
-    getLoginUser() {
-        if (!this.isLoggedIn()) return null;
-        return this.find(localStorage.getItem(this.loginKey));
-    }
-
-    // 회원탈퇴: 회원 정보, 작성한 리뷰, 좋아요 목록 삭제 후 로그아웃
-    withdraw(username) {
-        this.saveAll(this.getAll().filter(user => user.username !== username));
-
-        const myReviews = JSON.parse(localStorage.getItem('myReviews')) || [];
-        localStorage.setItem('myReviews', JSON.stringify(myReviews.filter(review => review.writer !== username)));
-
-        localStorage.removeItem('likedReviews_' + username);
-        this.logout();
-    }
+    // 로그인 작성하면서 구현하지 않았을지?? 넣어주세요
 }

@@ -16,17 +16,59 @@
                 </div>
             </div>
             
+            
             <div class="header-right">
                 <div class="header-search">
-                    <form>
+                    <form id="performance-search-form">
                         <input id="searchInput" type="search" name="search" placeholder="작품 검색">
-                        <button class="search-button">
+                        <button class="search-button" type="submit">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
                                 <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                             </svg>
                         </button>
                     </form>
                 </div>
+
+                <script src="./js/02_베리티켓_search.js"></script>
+
+                <script type="module">
+                    import { performances } from "./js/02_베리티켓_sample-data.js";
+
+                    const searchInput = document.getElementById("searchInput");
+                    const searchForm = document.getElementById("performance-search-form");
+
+                    searchForm.addEventListener("submit", function (event) {
+                        event.preventDefault();
+
+                        const query = searchInput.value.trim();
+                        if (!query) return;
+
+                        const searchEngine = new window.Trie();
+                        searchEngine.insertMany(performances);
+                        const searchResultTitles = searchEngine.search(query);
+
+                        const titleToIds = {};
+
+                        performances.forEach(performance => {
+                            if (!titleToIds[performance.title]) {
+                                titleToIds[performance.title] = [];
+                            }
+
+                            titleToIds[performance.title].push(performance.id);
+                        });
+
+                        const searchResultIds = searchResultTitles.flatMap(title =>
+                            titleToIds[title] || []
+                        );
+
+                        const params = new URLSearchParams();
+                        params.set("ids", searchResultIds.join(","));
+                        params.set("q", query);
+
+                        window.location.href =
+                            "./02_베리티켓_search-page.html?" + params.toString();
+                    });
+                </script>
                 <div class="header-others">
                     <button>로그인</button>
                     <button>회원가입</button>
@@ -35,7 +77,6 @@
         </div>
         <div class="header-nav">
             <!-- nol처럼 네비바를 밑으로 빼고, 좌측에 햄버거버튼 배치하고, 스크롤하면 최상단 헤더만 남게, 좀 더 크게 -->
-            <!-- 항목도 뮤지컬, 콘서트, 연극, 클래식/무용, 아동/가족 등으로 세분화 -->
             <nav>
                 <ul>
                     <a href="02_베리티켓_index.html">홈</a>

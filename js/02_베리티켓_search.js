@@ -8,35 +8,46 @@ class TrieNode {
 }
 
 class Trie {
-    constructor(maxSuggestions = 20) {
+    constructor(maxSuggestions = 1000) {
         this.root = new TrieNode();
         this.maxSuggestions = maxSuggestions;
     }
 
     insert(word) {
-        let node = this.root;
+        if (typeof word !== "string" || word.length === 0) return;
 
-        for (const char of word) {
-            if (!node.children[char]) {
-                node.children[char] = new TrieNode();
-            }
+        for (let i = 0; i < word.length; i++) {
+            let node = this.root;
+            const suffix = word.substring(i);
 
-            node = node.children[char];
+            for (const char of suffix) {
+                if (!node.children[char]) {
+                    node.children[char] = new TrieNode();
+                }
 
-            if (node.words.length < this.maxSuggestions) {
-                node.words.push(word);
+                node = node.children[char];
+
+                // 동일 제목 중복 저장 방지하는 코드
+                if (!node.words.includes(word) &&
+                    node.words.length < this.maxSuggestions) {
+                    node.words.push(word);
+                }
             }
         }
     }
 
-    insertMany(words) {
-        words.forEach(word => this.insert(word));
+    insertMany(performances) {
+        performances.forEach(performance => {
+            this.insert(performance.title);
+        });
     }
 
-    search(prefix) {
+    search(query) {
+        if (!query) return [];
+
         let node = this.root;
 
-        for (const char of prefix) {
+        for (const char of query) {
             if (!node.children[char]) {
                 return [];
             }
