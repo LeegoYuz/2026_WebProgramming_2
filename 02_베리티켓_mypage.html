@@ -6,10 +6,48 @@
     <meta name="author" content="이세나">
     <link rel="stylesheet" href="02_베리티켓_style.css">
     <link rel="stylesheet" href="02_베리티켓_review.css">
+    <link rel="stylesheet" href="02_베리티켓_mypage.css">
 </head>
 <body>
     <header>
-        <div id="header-placeholder"></div>
+        <div class="header-inner">
+            <div class="header-left">
+                <div class="header-logo">
+                    <a href="02_베리티켓_index.html">
+                        <img src="res/02_Logo1.png" alt="로고" class="logo">
+                    </a>
+                </div>
+
+                <div class="header-nav">
+                    <nav>
+                        <ul>
+                            <a href="02_베리티켓_index.html">홈</a>
+                            <a href="02_베리티켓_product-lIst.html">작품</a>
+                            <a class="current-page" href="02_베리티켓_review.html">리뷰</a>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-search">
+                    <form>
+                        <input type="search" name="search" placeholder="작품 검색">
+                        <button class="search-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-search" viewBox="0 0 16 16">
+                                <path
+                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+                <div class="header-others">
+                    <button>로그인</button>
+                    <button>회원가입</button>
+                </div>
+            </div>
+        </div>
     </header>
     
 <main class="main-wrapper">
@@ -23,11 +61,10 @@
             <p class="profile-sub">아이디 <span id="profile-username"></span> · 가입일 <span id="profile-join"></span></p>
         </div>
         <div class="profile-stats">
-            <div class="stat"><b id="stat-reviews">0</b><span>작성한 리뷰</span></div>
-            <div class="stat"><b id="stat-likes">0</b><span>좋아요한 리뷰</span></div>
+            <div class="stat"><span>작성한 리뷰</span><b id="stat-reviews">0</b></div>
+            <div class="stat"><span>좋아요한 리뷰</span><b id="stat-likes">0</b></div>
         </div>
         <div class="profile-buttons">
-            <button type="button" id="logout-btn" class="profile-btn">로그아웃</button>
             <button type="button" id="withdraw-btn" class="profile-btn danger">회원탈퇴</button>
         </div>
     </section>
@@ -137,8 +174,6 @@
         }
     });
 
-    document.getElementById('logout-btn').addEventListener('click', logout);
-
     // 회원탈퇴: 회원 정보, 내가 쓴 리뷰, 좋아요 목록 모두 삭제
     document.getElementById('withdraw-btn').addEventListener('click', () => {
         if (!confirm('정말 탈퇴할까요? 작성한 리뷰도 함께 삭제됩니다.')) return;
@@ -163,7 +198,7 @@
 </body>
 <footer>
     <div class="footer-logo">
-        <img src="res/02_Logo_3.png" alt="로고" class="logo">
+        <img src="res/02_Logo3.png" alt="로고" class="logo">
     </div>
     <p>(주)베리티켓 | 대표 홍길동 | 사업자등록번호 123-45-67890</p>
     <p>서비스 이용약관 | 개인정보 처리방침 | 회사 정보</p>
