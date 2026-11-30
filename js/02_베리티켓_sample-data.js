@@ -144,6 +144,54 @@ export const performances = [
         "res/02_Thumbnail_SweeneyTodd.png",
         "2026-12-04",
         "2027-05-02"
+    ),
+
+    new Performance(
+        13,
+        "〈미드나잇:액터뮤지션〉 - THE CHOICE",
+        CATEGORY.MUSICAL,
+        "설명입니다(예시 문구)",
+        4.2,
+        41900,
+        "res/02_Thumbnail_Midnight.png",
+        "2026-08-11",
+        "2026-11-29"
+    ),
+
+    new Performance(
+        14,
+        "<오페라의 유령> 40주년 스페셜 시즌",
+        CATEGORY.MUSICAL,
+        "설명입니다(예시 문구)",
+        4.9,
+        70000,
+        "res/02_Thumbnail_PhantomOfOpera.png",
+        "2026-12-18",
+        "2027-07-28"
+    ),
+
+    new Performance(
+        15,
+        "프로젝트 르완다",
+        CATEGORY.PLAY,
+        "설명입니다(예시 문구)",
+        5.0,
+        25000,
+        "res/02_Thumbnail_ProjectRwanda.png",
+        "2026-11-11",
+        "2026-11-26"
+    ),
+
+    new Performance(
+        16,
+        "뮤지컬 스위니토드(SWEENEY TODD) - 10주년",
+        CATEGORY.MUSICAL,
+        "설명입니다(예시 문구)",
+        4.4,
+        72000,
+        "res/02_Thumbnail_SweeneyTodd.png",
+        "2026-12-04",
+        "2027-05-02"
     )
 ];
 
