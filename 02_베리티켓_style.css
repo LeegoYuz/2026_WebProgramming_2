@@ -136,10 +136,10 @@ header img.logo {
 
 .header-search {
   position: relative;
-  width: 400px;
+  width: 240px;
   height: 45px;
   margin-right: 0px;
-  transform: translateX(150px);
+  transform: translateX(-40px);
 }
 .header-search input {
   padding: 15px 32px;
@@ -224,10 +224,11 @@ nav a.h2-style:hover {
 /* 푸터 */
 footer {
   padding: 20px 240px;
+  padding-top: 40px;
   background-color: var(--footer-bg);
   color: var(--footer-text);
   text-align: center;
-  margin-top: 100px;
+  margin-top: 240px;
   text-align: left;
 }
 
@@ -296,8 +297,8 @@ p {
                 box-sizing: border-box; /* 이 박스만 크기 계산 방식을 테두리 기준으로 설정 */
                 width: 100vw;          /* 가로 화면에 꽉 차게 */
                 height: 75vh;         /* 세로 화면에 꽉 차게 */
-                margin-top: 80px;
-                margin-bottom: 90px;
+                margin-top: 60px;
+                margin-bottom: 28px;
                 position: relative;
                 overflow: hidden;      /* 삐져나오는 부분 숨기기 */
             }
