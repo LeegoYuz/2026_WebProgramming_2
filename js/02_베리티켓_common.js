@@ -153,3 +153,4 @@ function addHeaderButton(box, text, onClick) {
     button.addEventListener('click', onClick);
     box.appendChild(button);
 }
+setupHeader()
