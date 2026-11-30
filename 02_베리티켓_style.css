@@ -108,6 +108,7 @@ header { /* 헤더 */
   padding: 0 0;
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 2px 4px -3px rgba(0,0,0,0.2);
+  margin-top: 8px;
   margin-bottom: 32px;
 }
 
@@ -138,6 +139,7 @@ header img.logo {
   width: 400px;
   height: 45px;
   margin-right: 0px;
+  transform: translateX(150px);
 }
 .header-search input {
   padding: 15px 32px;
@@ -145,6 +147,9 @@ header img.logo {
   color: var(--text-color);
   background-color: var(--secondary-color);
   border-radius: 5px;
+
+  width: 100%;
+  box-sizing: border-box;
 }
 .header-search input:focus {
   outline: none;
@@ -169,7 +174,7 @@ header img.logo {
   display: flex;
 }
 
-.header-others button {
+.header-others button, .btn {
   font-size: 0.8em;
   background-color: var(--background-color);
   color: var(--text-color);
