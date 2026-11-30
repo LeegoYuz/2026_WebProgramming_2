@@ -7,7 +7,7 @@ function createStarRating(rating) {
 
 export function createProductCard(product) {
     return `
-        <div class="product-item">
+        <a href="02_베리티켓_product-detail.html" class="product-item">
             <img src="${product.thumbnail}" alt="${product.title}" class="thumbnail">
 
             <div class="info">
@@ -19,6 +19,6 @@ export function createProductCard(product) {
                     (${product.averageRating})
                 </p>
             </div>
-        </div>
+        </a>
     `;
 }
