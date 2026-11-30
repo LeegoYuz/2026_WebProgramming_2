@@ -54,7 +54,7 @@ function getMyReviews() {
     return JSON.parse(localStorage.getItem('myReviews')) || [];
 }
 
-export function loadData() {
+function loadData() {
     return fetch('./02_베리티켓_reviews.json')
         .then(response => {
             if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -152,11 +152,4 @@ function addHeaderButton(box, text, onClick) {
     button.textContent = text;
     button.addEventListener('click', onClick);
     box.appendChild(button);
-}
-
-// 공연 카드 그리는 함수
-import { createProductCard } from './02_베리티켓_components.js';
-function renderProductList(container, products) {
-    container.innerHTML =
-        products.map(createProductCard).join('');
 }
