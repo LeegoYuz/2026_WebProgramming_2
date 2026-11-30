@@ -173,8 +173,6 @@
         }
     });
 
-    document.getElementById('logout-btn').addEventListener('click', logout);
-
     // 회원탈퇴: 회원 정보, 내가 쓴 리뷰, 좋아요 목록 모두 삭제
     document.getElementById('withdraw-btn').addEventListener('click', () => {
         if (!confirm('정말 탈퇴할까요? 작성한 리뷰도 함께 삭제됩니다.')) return;
